@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Cart</title>
+    <link rel="stylesheet" th:href="@{/css/cart.css}">
+</head>
+<body>
+    <header>
+        <h1>Your Cart 🛒</h1>
+    </header>
+
+    <main class="cart-container">
+        <section th:if="${#lists.isEmpty(products)}" class="cart-empty-message">
+            <p>Your cart is empty. Time to find some great products!</p>
+        </section>
+
+        <ul th:if="${!#lists.isEmpty(products)}" class="product-list">
+            <li th:each="pwq : ${products}" class="cart-item">
+                
+                <div class="item-name">
+                    <p th:text="${pwq.product.name}">Product Name</p>
+                </div>
+                
+                <div class="item-details">
+                    
+                    <p class="detail-row">
+                        <span class="detail-label">Quantity:</span>
+                        <span class="detail-value" th:text="${pwq.quantity}">0</span>
+                    </p>
+                    
+                    <p class="detail-row">
+                        <span class="detail-label">Price:</span>
+                        <span class="detail-value item-price">
+                            ₹<span th:text="${#numbers.formatDecimal(pwq.product.price, 0, 'COMMA', 2, 'POINT')}">0.00</span>
+                        </span>
+                    </p>
+                    
+                </div>
+                
+            </li>
+        </ul>
+        
+        </main>
+</body>
+</html>

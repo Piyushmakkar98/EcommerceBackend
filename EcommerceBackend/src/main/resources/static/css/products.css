@@ -1,0 +1,283 @@
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* --- CSS Variables for Theme --- */
+:root {
+    --background-color: #000000;
+    --container-bg: #111111;
+    --card-bg: #111111;
+    --card-body-bg: #FFFFFF;
+    --input-bg: #222222;
+    --button-bg: #1c1c1c;
+    --border-color: #333333;
+    --text-primary: #f9f9f9;
+    --text-secondary: #a0a0a0;
+    --product-name-color: #333333;
+    --product-price-color: #333333;
+    --placeholder-bg: #2d2d2d;
+    --placeholder-text: #666666;
+}
+
+/* --- Basic Reset & Body Styling --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* --- Topbar/Header Styling --- */
+.topbar {
+    background-color: var(--container-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+    margin-bottom: 40px;
+}
+
+.topbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.topbar .controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.topbar input[type="text"],
+.topbar select {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 180px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23a0a0a0" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 20px;
+}
+
+.topbar select {
+    padding-right: 30px;
+}
+
+.topbar input[type="text"]:focus,
+.topbar select:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--background-color), 0 0 0 4px #ffffff;
+}
+
+.topbar button[type="submit"] {
+    background-color: var(--button-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.topbar button[type="submit"]:hover {
+    background-color: #2c2c2c;
+    border-color: #444444;
+}
+
+
+/* --- Product Grid --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* --- Product Card --- */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.img-wrap {
+    width: 100%;
+    padding-bottom: 65%;
+    position: relative;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.img-wrap img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 20px;
+}
+
+.card-body {
+    background-color: var(--card-body-bg);
+    padding: 16px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.card-body h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--product-name-color);
+    margin: 0;
+}
+
+.card-body .category {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-body .desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+    flex-grow: 1;
+}
+
+.card-body .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.card-body .price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--product-price-color);
+    margin-right: auto;
+}
+
+.card-body .view {
+    display: inline-block;
+    background-color: #eeeeee;
+    color: var(--product-name-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.card-body .view:hover {
+    background-color: #dddddd;
+}
+
+.add-to-cart {
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-to-cart:hover {
+    background-color: #0056b3;
+}
+
+/* --- Empty State --- */
+.empty {
+    text-align: center;
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-top: 60px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .topbar .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        margin-bottom: 15px;
+    }
+
+    .topbar .controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .topbar input[type="text"],
+    .topbar select,
+    .topbar button[type="submit"] {
+        flex-grow: 1;
+        width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .topbar .controls {
+        flex-direction: column;
+    }
+}

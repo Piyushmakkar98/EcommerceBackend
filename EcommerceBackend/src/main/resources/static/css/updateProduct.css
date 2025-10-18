@@ -1,0 +1,109 @@
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* --- CSS Variables for Theme --- */
+:root {
+    --background-color: #000000;
+    --container-bg: #111111;
+    --input-bg: #222222;
+    --button-bg: #1c1c1c; /* Primary blue for the main action */
+    --button-hover-bg: #0056b3;
+    --border-color: #333333;
+    --text-primary: #f9f9f9;
+    --text-secondary: #a0a0a0;
+}
+
+/* --- Basic Reset & Body Styling --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Form Container --- */
+form {
+    width: 100%;
+    max-width: 500px;
+    padding: 32px;
+    background-color: var(--container-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    /* This gap property provides consistent spacing, making <br> tags unnecessary */
+    gap: 16px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: left;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: -8px; /* Pulls the label closer to the input */
+}
+
+/* Hides the <br> tags since we are using gap for spacing */
+form > br {
+    display: none;
+}
+
+input[type="text"],
+input[type="number"] {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    width: 100%;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: var(--text-secondary);
+}
+
+input:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--background-color), 0 0 0 4px #ffffff;
+}
+
+button[type="submit"] {
+    background-color: var(--button-bg); /* Reverted to dark gray */
+    border: 1px solid var(--border-color); /* Re-added border */
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #2c2c2c; /* Darker gray on hover */
+    border-color: #444444;
+}

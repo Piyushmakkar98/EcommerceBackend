@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Products</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" th:href="@{css/products.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
+        <h1>Products</h1>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <form th:action="@{/products}" method="get" class="controls" style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="text" name="category" placeholder="Category" th:value="${category}">
+                <select name="order">
+                    <option th:selected="${order=='asc'}" value="asc">Price: Low → High</option>
+                    <option th:selected="${order=='desc'}" value="desc">Price: High → Low</option>
+                </select>
+                <button type="submit">Apply</button>
+            </form>
+            <!-- Cart Button on the right -->
+            <a href="#" class="cart-btn" id="cart-btn"
+   style="padding: 0.5rem 1rem; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;"
+   >Cart</a>
+
+
+        </div>
+    </div>
+</header>
+
+
+<main class="container">
+    <div class="grid">
+        <div class="card" th:each="product : ${products}">
+            <div class="img-wrap">
+                <img th:src="${product.imageUrl}" th:alt="${product.name}">
+            </div>
+            <div class="card-body">
+                <h2 th:text="${product.name}">Product Name</h2>
+                <p class="category" th:text="${product.category}">Category</p>
+                <p class="desc" th:text="${#strings.abbreviate(product.description, 120)}">Short description...</p>
+                <div class="row">
+                    <span class="price" th:text="${'#' + product.price}">₹0.00</span>
+                    <a th:href="@{/products/{id}(id=${product.id})}" class="view">View</a>
+                    <!-- Add to Cart button -->
+                    <button type="button" class="add-to-cart" th:data-product-id="${product.id}">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(products)}" class="empty">
+        No products found.
+    </div>
+</main>
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+    const cartButton = document.querySelector("#cart-btn");
+
+    cartButton.addEventListener("click", async () => {
+        try {
+            // Get logged-in user ID
+            const meRes = await fetch('/me', {
+                method: 'GET',
+                credentials: 'include' // send JWT cookie
+            });
+
+            const userId = await meRes.json();
+            console.log("Redirecting to cart for user:", userId);
+
+            // Navigate to 8080 Cart page (GET request)
+            window.location.href = `/cart/show?userId=${userId}`;
+
+        } catch (err) {
+            console.error('Error:', err);
+            alert('Something went wrong.');
+        }
+    });
+});
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll(".add-to-cart");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", async () => {
+        	try {
+                // Get logged-in user ID
+                const meRes = await fetch('/me', {
+                    method: 'GET',
+                    credentials: 'include' // send JWT cookie
+                });
+
+               
+                const userId = await meRes.json();
+                const productId = button.getAttribute("data-product-id");
+                const quantity = 1; // default to 1
+                
+                console.log("DEBUG: userId =", userId);
+                console.log("DEBUG: productId =", productId);
+                console.log("DEBUG: quantity =", quantity);
+
+                // Send to 8080 backend (Spring Boot controller)
+                const cartRes = await fetch('/cart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, productId, quantity }),
+                    credentials: 'include'
+                });
+
+                if (!cartRes.ok) {
+                    alert('Failed to add product to cart.');
+                    return;
+                }
+
+                const cartData = await cartRes.json();
+                console.log("Cart updated:", cartData);
+                alert('Product added to cart!');
+            } catch (err) {
+                console.error('Error:', err);
+                alert('Something went wrong.');
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>

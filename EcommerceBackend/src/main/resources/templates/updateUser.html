@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Update User</title>
+        <link rel="stylesheet" th:href="@{css/updateUser.css}">
+</head>
+<body>
+    <form th:action="@{/updateUser}" method="post">
+        <h2>Update User</h2>
+
+        <!-- Highlighted Email Field -->
+        <label for="email">Email (required for update):</label>
+        <input type="email" id="email" name="email" placeholder="Enter Email" required>
+
+        <!-- Other details -->
+        <input type="text" name="username" placeholder="New Username" required>
+        <input type="password" name="password" placeholder="New Password" required>
+        <input type="text" name="address" placeholder="New Address" required>
+        <input type="text" name="phone" placeholder="New Phone"required>
+        <input type="text" name="role" placeholder="New Role"  required>
+
+        <button type="submit">Update</button>
+        <p class="msg" th:text="${message}"></p>
+    </form>
+</body>
+</html>
